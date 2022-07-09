@@ -39,3 +39,5 @@ Thanks to Wow Addons; discord #legacy for the help
 - `GetNumGroupMembers()` `Compat.IsInRaid() and GetNumRaidMembers() or GetNumPartyMembers()`
 
 - `C_ChatInfo` doesn't exist
+
+- no `UnitFullName`
