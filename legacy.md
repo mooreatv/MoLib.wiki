@@ -21,4 +21,4 @@ Thanks to Wow Addons; discord #legacy for the help
 
 - button don't have a `Text` fontstring: Try giving the buttons a global name and using `_G[c:GetName().."Text"]`
 
-- missing `slider:SetStepsPerPage`
+- missing `slider:SetStepsPerPage` : don't call it
