@@ -15,4 +15,8 @@ Thanks to Wow Addons; discord #legacy for the help
 
 - `GetPhysicalScreenSize`: https://github.com/bkader/Compat-WotLK/blob/main/Compat/elements/screen.lua#L9-L12
 
-- `texture:SetColorTexture` -> `texture:SetColor`
+- `texture:SetColorTexture` -> `texture:SetTexture` (see MolibUI.lua ML:Frame for a way to have this fixed)
+
+- `C_Timer` -> https://github.com/bkader/Compat-WotLK/blob/main/Compat/elements/timer.lua  (use OnUpdate as replacement...)
+
+- `Text:SetText`
