@@ -40,4 +40,6 @@ Thanks to Wow Addons; discord #legacy for the help
 
 - `C_ChatInfo` doesn't exist
 
-- no `UnitFullName`
+- no `UnitFullName`: use `UnitName` and `GetRealmName` for "player" realm
+
+- no `SetMaxLines` on font string
