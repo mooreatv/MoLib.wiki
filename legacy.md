@@ -30,8 +30,8 @@ Thanks to Wow Addons; discord #legacy for the help
     end
     local s = CreateFrame("Slider", name, self, "OptionsSliderTemplate")
     if s.Text == nil then
-      s.Text = _G[s:GetName().."Text"]
-      s.Low = _G[s:GetName().."Low"]
-      s.High = _G[s:GetName().."High"]
+      s.Text = _G[name.."Text"]
+      s.Low = _G[name.."Low"]
+      s.High = _G[name.."High"]
     end
 ```
