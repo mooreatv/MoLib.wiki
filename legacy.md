@@ -19,4 +19,4 @@ Thanks to Wow Addons; discord #legacy for the help
 
 - `C_Timer` -> https://github.com/bkader/Compat-WotLK/blob/main/Compat/elements/timer.lua  (use OnUpdate as replacement...)
 
-- `Text:SetText`
+- button don't have a `Text` fontstring
