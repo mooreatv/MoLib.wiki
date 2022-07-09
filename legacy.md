@@ -1,0 +1,10 @@
+# Legacy backports
+
+Notes on how I back ported modern (bfa, shadowlands, classic, tbc) to legacy (3.3.5a) client
+
+- Get corresponding `BugSack` to debug https://www.curseforge.com/wow/addons/bug-grabber/files/436826 and https://www.curseforge.com/wow/addons/bugsack/files/437907
+- In the toc you need to use
+  - `## Interface: 30300`
+  - backslash (`\`) and not forward slash (`/`) as directory seperator, eg. `MoLib\MoLib.lua`
+
+- `GetPhysicalScreenSize`
