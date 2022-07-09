@@ -19,5 +19,6 @@ Thanks to Wow Addons; discord #legacy for the help
 
 - `C_Timer` -> https://github.com/bkader/Compat-WotLK/blob/main/Compat/elements/timer.lua  (use OnUpdate as replacement...)
 
-- button don't have a `Text` fontstring: Try giving the buttons a global name and doing _G[c:GetName().."Text"]:SetText(text).
+- button don't have a `Text` fontstring: Try giving the buttons a global name and using `_G[c:GetName().."Text"]`
 
+- missing `slider:SetStepsPerPage`
