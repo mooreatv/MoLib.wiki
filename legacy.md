@@ -35,3 +35,5 @@ Thanks to Wow Addons; discord #legacy for the help
       s.High = _G[name.."High"]
     end
 ```
+
+- `GetNumGroupMembers()` `Compat.IsInRaid() and GetNumRaidMembers() or GetNumPartyMembers()`
