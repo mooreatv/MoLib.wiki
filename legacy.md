@@ -42,4 +42,7 @@ Thanks to Wow Addons; discord #legacy for the help
 
 - no `UnitFullName`: use `UnitName` and `GetRealmName` for "player" realm
 
-- no `SetMaxLines` on font string
+- no `SetMaxLines` on font string -> ignore
+
+- no `CreateLine`
+
