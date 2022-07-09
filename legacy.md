@@ -2,6 +2,8 @@
 
 Notes on how I back ported modern (bfa, shadowlands, classic, tbc) to legacy (3.3.5a) client
 
+Thanks to Wow Addons; discord #legacy for the help
+
 - Get corresponding `BugSack` to debug https://www.curseforge.com/wow/addons/bug-grabber/files/436826 and https://www.curseforge.com/wow/addons/bugsack/files/437907
 
 
@@ -11,4 +13,6 @@ Notes on how I back ported modern (bfa, shadowlands, classic, tbc) to legacy (3.
 
 - You need to fully restart the client for most change of addon, toc etc (no dynamic reload)
 
-- `GetPhysicalScreenSize`
+- `GetPhysicalScreenSize`: https://github.com/bkader/Compat-WotLK/blob/main/Compat/elements/screen.lua#L9-L12
+
+- `texture:SetColorTexture` -> `texture:SetColor`
