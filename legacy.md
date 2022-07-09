@@ -21,4 +21,17 @@ Thanks to Wow Addons; discord #legacy for the help
 
 - button don't have a `Text` fontstring: Try giving the buttons a global name and using `_G[c:GetName().."Text"]`
 
-- missing `slider:SetStepsPerPage` : don't call it
+- missing `slider:SetStepsPerPage` : don't call it. and for Text/Low/High of sliders:
+
+```lua
+    local name= nil
+    if addon.isLegacy then
+      name = "MoLib" .. self.name .. "Slider".. tostring(addon:NextId())
+    end
+    local s = CreateFrame("Slider", name, self, "OptionsSliderTemplate")
+    if s.Text == nil then
+      s.Text = _G[s:GetName().."Text"]
+      s.Low = _G[s:GetName().."Low"]
+      s.High = _G[s:GetName().."High"]
+    end
+```
