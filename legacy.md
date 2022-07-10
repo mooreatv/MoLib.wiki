@@ -17,7 +17,52 @@ Thanks to Wow Addons; discord #legacy for the help
 
 - `texture:SetColorTexture` -> `texture:SetTexture` (see MolibUI.lua ML:Frame for a way to have this fixed)
 
-- `C_Timer` -> https://github.com/bkader/Compat-WotLK/blob/main/Compat/elements/timer.lua  (use OnUpdate as replacement...)
+- `C_Timer` -> https://github.com/bkader/Compat-WotLK/blob/main/Compat/elements/timer.lua  (use OnUpdate as replacement...) - simpler (see MoLib for latest implementation):
+```lua
+C_Timer = {}
+  C_Timer.timers = {}
+  local timerFrame = CreateFrame("Frame", "C_TimerFrame", nil)
+  timerFrame:SetScript("OnUpdate",ML.TimerOnUpdate)
+  function ML.TimerOnUpdate(_self, elapsed)
+    for i, v in ipairs(C_Timer.timers) do
+      if v.cancelled then
+        table.remove(C_Timer.timers, i)
+        break
+      end
+      if v.duration < 0 then
+        v.callback()
+        v.iterations = v.iterations - 1
+        if v.iterations <= 0 then
+          table.remove(C_Timer.timers, i)
+        end
+      else
+        v.duration = v.duration - elapsed
+      end
+    end
+  end
+  function C_Timer.NewTicker(duration, callback, iterations)
+    local t = {
+      duration = duration,
+      callback = callback,
+      iterations = iterations,
+      cancelled = false,
+      Cancel = function(self)
+        self.cancelled = true
+      end,
+      IsCancelled = function(self)
+        return self.cancelled
+      end
+    }
+    table.insert(C_Timer.timers, t)
+    return t
+  end
+  function C_Timer.NewTimer(duration, callback)
+    C_Timer.NewTicker(duration, callback, 1)
+  end
+  function C_Timer.After(duration, callback)
+    C_Timer.NewTimer(duration, callback)
+  end
+```
 
 - button don't have a `Text` fontstring: Try giving the buttons a global name and using `_G[c:GetName().."Text"]`
 
@@ -45,4 +90,6 @@ Thanks to Wow Addons; discord #legacy for the help
 - no `SetMaxLines` on font string -> ignore
 
 - no `CreateLine`
+
+- no `GetServerTime`
 
