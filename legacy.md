@@ -19,7 +19,7 @@ Thanks to Wow Addons; discord #legacy for the help
 
 - `C_Timer` -> https://github.com/bkader/Compat-WotLK/blob/main/Compat/elements/timer.lua  (use OnUpdate as replacement...) - simpler (see MoLib for latest implementation):
 ```lua
-C_Timer = {}
+  C_Timer = {}
   C_Timer.timers = {}
   local timerFrame = CreateFrame("Frame", "C_TimerFrame", nil)
   timerFrame:SetScript("OnUpdate",ML.TimerOnUpdate)
